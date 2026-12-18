@@ -77,6 +77,7 @@ A suíte de testes valida matemática financeira, normalização, idempotência 
 
 ## Publicação Gratuita (GitHub Actions + Streamlit Community Cloud)
 
-1. Suba o repositório para o GitHub; o workflow [sync-data.yml](.github/workflows/sync-data.yml) pode ser disparado manualmente (*Run workflow*) e roda automaticamente toda segunda-feira para publicar `taxas.db.gz` na release `latest-data`.
+1. Suba o repositório para o GitHub; o workflow [sync-data.yml](.github/workflows/sync-data.yml) pode ser disparado manualmente (*Run workflow*) e roda automaticamente **toda segunda-feira às 07h BRT** (`cron: "0 10 * * 1"`) para atualizar o SQLite e publicar `taxas.db.gz` na release `latest-data`.
 2. Crie o app no **Streamlit Community Cloud** apontando para `app/main.py`.
-3. Configure a variável de ambiente `MONITOR_RELEASE_REPO="seu-usuario/seu-repositorio"` nos *Secrets* do Streamlit Cloud para que o app baixe automaticamente o snapshot pré-processado no boot.
+3. Configure `MONITOR_RELEASE_REPO = "GustavoNascimento1475/monitor-taxas-bancarias"` nos **Secrets** (ou variável de ambiente) do Streamlit Cloud.
+4. No ar, o app verifica automaticamente a cada **6 horas** via `ETag`/`Last-Modified` (requisição `HEAD` leve, sem baixar nada se o arquivo não mudou) e atualiza o banco local sempre que uma nova Release semanal for publicada.

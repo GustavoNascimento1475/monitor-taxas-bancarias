@@ -16,6 +16,7 @@ data/*.db
 data/*.db-wal
 data/*.db-shm
 data/*.gz
+data/*.release.json
 !data/.gitkeep
 
 # Ambiente / IDE

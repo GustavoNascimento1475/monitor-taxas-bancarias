@@ -111,8 +111,9 @@ def render_historico_tab(
             y=df_bandas[p75_col],
             mode="lines",
             line={"width": 0},
+            name="P75 do Grupo",
             showlegend=False,
-            hoverinfo="skip",
+            hovertemplate="P75 do Grupo: %{y:.2f}% a.a.<extra></extra>",
         )
     )
     fig.add_trace(
@@ -124,7 +125,7 @@ def render_historico_tab(
             fill="tonexty",
             fillcolor=MUTED_BAND_FILL,
             name="Faixa P25–P75 do Grupo",
-            hovertemplate="P25: %{y:.2f}%<extra></extra>",
+            hovertemplate="P25 do Grupo: %{y:.2f}% a.a.<extra></extra>",
         )
     )
     fig.add_trace(
@@ -134,12 +135,14 @@ def render_historico_tab(
             mode="lines",
             line={"color": MUTED_LINE, "width": 2, "dash": "dot"},
             name="Mediana do Grupo",
+            hovertemplate="Mediana do Grupo: %{y:.2f}% a.a.<extra></extra>",
         )
     )
 
     # Séries dos bancos selecionados
     for idx, (cnpj, grp) in enumerate(df_bancos.groupby("cnpj8", sort=False)):
         banco_nome = str(grp["banco"].iloc[0])
+        bank_label = f"★ {banco_nome}" if cnpj in relationship_cnpjs else banco_nome
         color = PALETTE[idx % len(PALETTE)]
         fig.add_trace(
             go.Scatter(
@@ -147,20 +150,28 @@ def render_historico_tab(
                 y=grp[y_col],
                 mode="lines",
                 line={"color": color, "width": 2.4},
-                name=f"★ {banco_nome}" if cnpj in relationship_cnpjs else banco_nome,
+                name=bank_label,
+                hovertemplate=f"{bank_label}: %{{y:.2f}}% a.a.<extra></extra>",
             )
         )
 
-    # Benchmark CDI/Selic no eixo secundário
+    # Benchmark CDI/Selic: mesmo eixo em Taxa Efetiva (% a.a.) ou eixo secundário em Spread
+    use_secondary_axis = is_spread and not df_bench.empty
     if not df_bench.empty:
+        bench_trace_name = (
+            f"{benchmark_label} (% a.a. - Eixo Dir.)"
+            if use_secondary_axis
+            else f"{benchmark_label} (% a.a.)"
+        )
         fig.add_trace(
             go.Scatter(
                 x=df_bench["data"],
                 y=df_bench["benchmark_anual_pct"],
                 mode="lines",
                 line={"color": "#64748B", "width": 1.6, "dash": "dash"},
-                name=f"{benchmark_label} (% a.a. - Eixo Dir.)",
-                yaxis="y2",
+                name=bench_trace_name,
+                yaxis="y2" if use_secondary_axis else "y",
+                hovertemplate=f"{benchmark_label}: %{{y:.2f}}% a.a.<extra></extra>",
             )
         )
 
@@ -168,9 +179,12 @@ def render_historico_tab(
         fig,
         title=f"Evolução Histórica — {modalidade_label}",
         y_title=y_title,
-        y2_title=f"{benchmark_label} (% a.a.)" if not df_bench.empty else None,
+        y2_title=f"{benchmark_label} (% a.a.)" if use_secondary_axis else None,
         height=490,
     )
+    fig.update_yaxes(ticksuffix="%", tickformat=".1f")
+    if use_secondary_axis:
+        fig.update_layout(yaxis2={"ticksuffix": "%", "tickformat": ".1f"})
     st.plotly_chart(fig, width="stretch")
 
     # Resumo estatístico dos bancos no período

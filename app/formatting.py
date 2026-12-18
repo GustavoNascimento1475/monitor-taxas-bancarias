@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 import pandas as pd
@@ -70,6 +71,48 @@ def fmt_brl(val: float | None, decimals: int = 2) -> str:
     num = float(val)  # type: ignore[arg-type]
     sign = "-" if num < 0 else ""
     return f"{sign}R$ {fmt_pt_number(abs(num), decimals=decimals)}"
+
+
+def parse_brl_amount(raw: str) -> float | None:
+    """Faz parse de valor monetário em formato BR/US com separador de milhares."""
+    if not isinstance(raw, str):
+        return None
+    cleaned = re.sub(r"[R$\s\u00a0]", "", raw.strip())
+    if not cleaned or not re.fullmatch(r"[0-9.,]+", cleaned) or re.search(r"[.,]{2}", cleaned):
+        return None
+    if cleaned.startswith((".", ",")) or cleaned.endswith((".", ",")):
+        return None
+
+    has_dot = "." in cleaned
+    has_comma = "," in cleaned
+
+    try:
+        if has_dot and has_comma:
+            if cleaned.rfind(",") > cleaned.rfind("."):
+                # Ex: 1.500.000,50
+                normalized = cleaned.replace(".", "").replace(",", ".")
+            else:
+                # Ex: 1,500,000.50
+                normalized = cleaned.replace(",", "")
+            return float(normalized)
+
+        if has_comma:
+            parts = cleaned.split(",")
+            if len(parts) > 2 or (len(parts[-1]) == 3 and parts[0] != "0"):
+                # Ex: 1,000,000 ou 500,000 -> separador de milhar
+                return float("".join(parts))
+            return float(cleaned.replace(",", "."))
+
+        if has_dot:
+            parts = cleaned.split(".")
+            if len(parts) > 2 or (len(parts[-1]) == 3 and parts[0] != "0"):
+                # Ex: 1.000.000 ou 500.000 -> separador de milhar BR
+                return float("".join(parts))
+            return float(cleaned)
+
+        return float(cleaned)
+    except ValueError:
+        return None
 
 
 def fmt_date_br(iso_str: str | None) -> str:

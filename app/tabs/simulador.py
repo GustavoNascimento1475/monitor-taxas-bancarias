@@ -13,6 +13,8 @@ from app.formatting import (
     fmt_bps,
     fmt_brl,
     fmt_pct,
+    fmt_pt_number,
+    parse_brl_amount,
 )
 from monitor_taxas.export.dossier import build_simulation_excel
 from monitor_taxas.finance import (
@@ -39,18 +41,35 @@ def render_simulador_tab(
     bank_options = ranking_df.set_index("cnpj8")["banco"].to_dict()
     cnpjs = list(bank_options.keys())
 
+    st.session_state.setdefault("sim_principal_val", 1_000_000.0)
+    st.session_state.setdefault("sim_principal_text", fmt_pt_number(1_000_000.0, decimals=2))
+    st.session_state.setdefault("sim_principal_error", "")
+
+    def _on_principal_change() -> None:
+        raw_text = str(st.session_state.get("sim_principal_text", ""))
+        parsed = parse_brl_amount(raw_text)
+        if parsed is None:
+            st.session_state["sim_principal_error"] = (
+                "Valor inválido. Use números como 1.500.000,00 ou 2500000."
+            )
+            return
+        clamped = min(500_000_000.0, max(10_000.0, parsed))
+        st.session_state["sim_principal_val"] = clamped
+        st.session_state["sim_principal_text"] = fmt_pt_number(clamped, decimals=2)
+        st.session_state["sim_principal_error"] = ""
+
     st.subheader("Parâmetros da Operação e Cotação Ofertada")
     col1, col2, col3 = st.columns(3)
     with col1:
-        principal_brl = st.number_input(
+        st.text_input(
             "Valor da operação (R$)",
-            min_value=10_000.0,
-            max_value=500_000_000.0,
-            value=1_000_000.0,
-            step=50_000.0,
-            format="%.2f",
-            key="sim_principal",
+            key="sim_principal_text",
+            on_change=_on_principal_change,
+            help="Aceita separador de milhares (ex: 1.500.000,00). Intervalo: R$ 10.000,00 a R$ 500.000.000,00.",
         )
+        if st.session_state.get("sim_principal_error"):
+            st.warning(st.session_state["sim_principal_error"])
+        principal_brl = float(st.session_state["sim_principal_val"])
         term_months = st.number_input(
             "Prazo da operação (meses)",
             min_value=1,

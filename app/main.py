@@ -20,7 +20,7 @@ from app.tabs.historico import render_historico_tab  # noqa: E402
 from app.tabs.raio_x_dossie import render_raio_x_dossie_tab  # noqa: E402
 from app.tabs.ranking_radar import render_ranking_radar_tab  # noqa: E402
 from app.tabs.simulador import render_simulador_tab  # noqa: E402
-from monitor_taxas.config import ALL_TIERS, DEFAULT_ACTIVE_TIERS  # noqa: E402
+from monitor_taxas.config import ALL_TIERS, DEFAULT_ACTIVE_TIERS, get_release_repo  # noqa: E402
 from monitor_taxas.db.connection import ensure_db_ready, get_connection, has_fact_data  # noqa: E402
 from monitor_taxas.db.queries import (  # noqa: E402
     BenchmarkKind,
@@ -41,9 +41,21 @@ st.set_page_config(
 )
 
 
-@st.cache_resource(show_spinner=False)
-def _bootstrap_database() -> tuple[Path, str]:
-    return ensure_db_ready()
+def _resolve_release_repo() -> str | None:
+    repo = get_release_repo()
+    if repo:
+        return repo
+    try:
+        secret_val = st.secrets.get("MONITOR_RELEASE_REPO", "")
+        cleaned = str(secret_val).strip()
+        return cleaned or None
+    except Exception:
+        return None
+
+
+@st.cache_resource(ttl=6 * 3600, show_spinner=False)
+def _bootstrap_database(release_repo: str | None) -> tuple[Path, str]:
+    return ensure_db_ready(release_repo=release_repo)
 
 
 def _trigger_sync(months: int, full_refresh: bool = False) -> None:
@@ -82,7 +94,7 @@ def _render_empty_onboarding() -> None:
 
 
 def main() -> None:
-    db_path, source = _bootstrap_database()
+    db_path, source = _bootstrap_database(_resolve_release_repo())
 
     if not has_fact_data(db_path):
         _render_empty_onboarding()
@@ -149,7 +161,11 @@ def main() -> None:
             hide_outliers = st.toggle(
                 "Ocultar spreads negativos / outliers",
                 value=True,
-                help="Mantém os dados brutos salvos no SQLite, mas oculta distorções pontuais.",
+                help=(
+                    "Mantém todos os dados brutos no SQLite, mas oculta da análise: "
+                    "(1) taxas abaixo do benchmark (spread multiplicativo < 0, exceto ACC em USD) e "
+                    "(2) quando há 8+ bancos no grupo, taxas extremas acima de max(Q3 + 3×IQR, P99)."
+                ),
             )
 
             st.divider()
