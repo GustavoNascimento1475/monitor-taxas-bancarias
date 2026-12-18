@@ -1,0 +1,26 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Dados locais e snapshots
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.gz
+!data/.gitkeep
+
+# Ambiente / IDE
+.env
+.env.*
+.vscode/
+.idea/
+.DS_Store

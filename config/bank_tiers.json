@@ -1,0 +1,174 @@
+{
+  "00000000": {
+    "nome_exibicao": "Banco do Brasil",
+    "tier": "Grandes Bancos (S1)"
+  },
+  "60701190": {
+    "nome_exibicao": "Itaú Unibanco",
+    "tier": "Grandes Bancos (S1)"
+  },
+  "60746948": {
+    "nome_exibicao": "Bradesco",
+    "tier": "Grandes Bancos (S1)"
+  },
+  "90400888": {
+    "nome_exibicao": "Santander",
+    "tier": "Grandes Bancos (S1)"
+  },
+  "00360305": {
+    "nome_exibicao": "Caixa Econômica Federal",
+    "tier": "Grandes Bancos (S1)"
+  },
+  "30306294": {
+    "nome_exibicao": "BTG Pactual",
+    "tier": "Grandes Bancos (S1)"
+  },
+  "58160789": {
+    "nome_exibicao": "Banco Safra",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "59588111": {
+    "nome_exibicao": "Banco BV (Votorantim)",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "28195667": {
+    "nome_exibicao": "Banco ABC Brasil",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "62232889": {
+    "nome_exibicao": "Banco Daycoval",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "43818780": {
+    "nome_exibicao": "Daycoval Leasing",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "62144175": {
+    "nome_exibicao": "Banco Pine",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "60889128": {
+    "nome_exibicao": "Banco Sofisa",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "58616418": {
+    "nome_exibicao": "Banco Fibra",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "68900810": {
+    "nome_exibicao": "Banco Rendimento",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "15114366": {
+    "nome_exibicao": "BOCOM BBM",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "31895683": {
+    "nome_exibicao": "Banco Industrial do Brasil",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "00416968": {
+    "nome_exibicao": "Banco Inter",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "31872495": {
+    "nome_exibicao": "C6 Bank",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "92894922": {
+    "nome_exibicao": "Banco Original",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "33264668": {
+    "nome_exibicao": "Banco XP",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "71027866": {
+    "nome_exibicao": "Banco BS2",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "33479023": {
+    "nome_exibicao": "Citibank",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "33172537": {
+    "nome_exibicao": "J.P. Morgan",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "01522368": {
+    "nome_exibicao": "BNP Paribas",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "60498557": {
+    "nome_exibicao": "MUFG Brasil",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "60518222": {
+    "nome_exibicao": "Sumitomo Mitsui",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "75647891": {
+    "nome_exibicao": "Crédit Agricole",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "53518684": {
+    "nome_exibicao": "HSBC Brasil",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "62331228": {
+    "nome_exibicao": "Deutsche Bank",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "62073200": {
+    "nome_exibicao": "Bank of America",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "61088183": {
+    "nome_exibicao": "Mizuho",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "01023570": {
+    "nome_exibicao": "Rabobank",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "92702067": {
+    "nome_exibicao": "Banrisul",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "07237373": {
+    "nome_exibicao": "Banco do Nordeste (BNB)",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "04902979": {
+    "nome_exibicao": "Banco da Amazônia (BASA)",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "00000208": {
+    "nome_exibicao": "BRB - Banco de Brasília",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "28127603": {
+    "nome_exibicao": "Banestes",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "17184037": {
+    "nome_exibicao": "Mercantil do Brasil",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "45246410": {
+    "nome_exibicao": "Banco Genial",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "59285411": {
+    "nome_exibicao": "Banco Pan",
+    "tier": "Bancos Médios / Atacado"
+  },
+  "02038232": {
+    "nome_exibicao": "Banco Sicoob",
+    "tier": "Cooperativas"
+  },
+  "01181521": {
+    "nome_exibicao": "Banco Sicredi",
+    "tier": "Cooperativas"
+  }
+}

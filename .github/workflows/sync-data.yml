@@ -1,0 +1,65 @@
+name: Sync BCB Data Snapshot
+
+on:
+  schedule:
+    # Executa toda segunda-feira às 10:00 UTC (07:00 BRT)
+    - cron: "0 10 * * 1"
+  workflow_dispatch:
+    inputs:
+      full_refresh:
+        description: "Forçar recarga completa dos últimos 24 meses?"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+jobs:
+  sync-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Download previous snapshot (if available)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "${{ github.event.inputs.full_refresh }}" != "true" ]; then
+            if gh release download latest-data -p "taxas.db.gz" -D data/ 2>/dev/null; then
+              gunzip -f data/taxas.db.gz
+              echo "Snapshot anterior restaurado para carga incremental."
+            else
+              echo "Nenhum snapshot anterior encontrado; executando carga inicial."
+            fi
+          fi
+
+      - name: Sync BCB TaxaJuros & SGS
+        run: uv run monitor-taxas sync --months 24
+
+      - name: Show database status
+        run: uv run monitor-taxas status
+
+      - name: Compress SQLite snapshot
+        run: uv run monitor-taxas export-gzip --out data/taxas.db.gz
+
+      - name: Publish snapshot to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest-data
+          name: "Latest BCB Data Snapshot"
+          body: "Snapshot semanal automatizado com histórico de taxas PJ (TaxaJuros BCB) e benchmarks CDI/Selic (SGS)."
+          files: data/taxas.db.gz
